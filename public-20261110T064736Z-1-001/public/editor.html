@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotation · Sizzle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/quote.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1 id="title">New quotation</h1>
+      <div id="sub" class="tag" style="margin-top:4px"></div>
+    </div>
+    <div class="btns" id="topBtns"></div>
+  </div>
+
+  <ol class="steps" id="stepsBar">
+    <li data-step="1"><span>1</span>Items</li>
+    <li data-step="2"><span>2</span>Terms &amp; conditions</li>
+    <li data-step="3"><span>3</span>Thank you</li>
+  </ol>
+
+  <div id="banner"></div>
+
+  <div class="editor-layout" id="layout">
+    <div>
+      <fieldset id="formFs" style="border:0;padding:0;margin:0;min-width:0">
+
+        <!-- STEP 1: details + items table -->
+        <div id="step1">
+          <div class="card">
+            <h2>Quotation details</h2>
+            <div class="grid">
+              <div><label>Quotation no.</label><input id="number" disabled></div>
+              <div><label for="date">Date</label><input id="date" type="date"></div>
+              <div id="validWrap"><label for="validUntil">Valid until</label><input id="validUntil" type="date"></div>
+            </div>
+            <div class="grid" style="margin-top:12px">
+              <div><label for="custName">Customer name *</label><input id="custName" placeholder="e.g. Ghassan Salim Alsaadi"></div>
+              <div><label for="custLoc">Customer location</label><input id="custLoc" placeholder="e.g. Muscat, Oman"></div>
+              <div><label for="project">Project name *</label><input id="project" placeholder="e.g. Chaii Qurum 2"></div>
+            </div>
+            <div style="margin-top:12px">
+              <label>Quotation for *</label>
+              <div class="dept-choice" id="deptChoice">
+                <label class="dept-opt"><input type="checkbox" value="concept"><span class="swatch" style="background:#f5e6dc"></span>Concept Creation</label>
+                <label class="dept-opt"><input type="checkbox" value="creative"><span class="swatch" style="background:#ece5ee"></span>Creative Department</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Items</h2>
+            <div class="row-inline" style="margin-bottom:12px">
+              <div><label for="rowCount">Number of rows</label><input id="rowCount" type="number" min="1" max="300"></div>
+              <div><label for="colCount">Number of text columns</label><input id="colCount" type="number" min="1" max="10"></div>
+              <button type="button" class="btn" id="applySize">Apply</button>
+              <span class="tag">The No. and Amount columns are always included.</span>
+            </div>
+            <div class="tbl-wrap"><table class="items-table" id="items"></table></div>
+            <div class="btns" style="margin-top:8px">
+              <button type="button" class="btn btn-sm" id="addRow">+ Add row</button>
+              <button type="button" class="btn btn-sm" id="addCol">+ Add column</button>
+            </div>
+
+            <div class="totals-box">
+              <div><span>Subtotal</span><b id="tSub">0</b></div>
+              <div><span>Discount (OMR)</span><input id="discount" type="number" min="0" step="any" style="width:130px;text-align:end"></div>
+              <div><span>VAT %</span><input id="vatPercent" type="number" min="0" max="100" step="any" style="width:130px;text-align:end"></div>
+              <div><span>VAT amount</span><span id="tVat">0</span></div>
+              <div class="grand"><span>Total (OMR)</span><span id="tTotal">0</span></div>
+            </div>
+          </div>
+
+          <!-- bills only: payments -->
+          <div class="card" id="payCard" hidden>
+            <h2>Payment</h2>
+            <div class="grid">
+              <div><label for="dueDate">Due date *</label><input id="dueDate" type="date"></div>
+              <div><label for="advance">Advance payment (OMR)</label><input id="advance" type="number" min="0" step="any"></div>
+              <div><label for="advancePct">Advance %</label><input id="advancePct" type="number" min="0" max="100" step="any"></div>
+              <div><label for="remaining">Remaining payment (OMR)</label><input id="remaining" disabled></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: terms & conditions -->
+        <div id="step2" hidden>
+          <div class="card">
+            <div class="page-head" style="margin-bottom:8px">
+              <h2 style="margin:0">Terms &amp; conditions</h2>
+              <button type="button" class="btn btn-sm" id="loadTerms">Load default terms</button>
+            </div>
+            <div id="terms"></div>
+            <button type="button" class="btn btn-sm" id="addTerm">+ Add term</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- navigation (outside the fieldset so it works on locked quotations too) -->
+      <div class="step-nav" id="nav1">
+        <a class="btn" href="index.html" id="leaveBtn">Cancel and leave</a>
+        <button type="button" class="btn btn-primary" id="next1">Next →</button>
+      </div>
+      <div class="step-nav" id="nav2" hidden>
+        <button type="button" class="btn" id="back2">← Back</button>
+        <button type="button" class="btn btn-primary" id="next2">Save &amp; finish →</button>
+      </div>
+
+      <!-- STEP 3: thank you -->
+      <div id="step3" hidden>
+        <div class="card thanks-page" id="thanksBox"></div>
+        <div class="step-nav">
+          <button type="button" class="btn" id="editAgain">← Edit again</button>
+          <div class="btns">
+            <a class="btn" href="index.html">Back to quotations</a>
+            <a class="btn" href="editor.html">New quotation</a>
+            <a class="btn btn-primary" id="toArabic" href="#">Arabic version &amp; PDF</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky" id="previewCol">
+      <div class="page-head" style="margin-bottom:6px"><h2 style="margin:0">Preview (English)</h2></div>
+      <div class="preview-wrap" id="previewWrap"><div class="preview-scale" id="previewInner"></div></div>
+    </div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/company.js"></script>
+<script src="js/quote-render.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,774 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "name": "Administrator",
+      "role": "admin",
+      "password": "04b867923386602f4c59cd67f6e0427e:d5c1f2827f0030674c0d2da94852e7b48c8057c700df77d359a6bc9e68fab77bc554534a6a3638fd8b7f29363a7fdc377b949738902f8f8280c101afe45d885a"
+    },
+    {
+      "id": 2,
+      "username": "accountant",
+      "name": "Accountant",
+      "role": "accountant",
+      "password": "a9df310ae2bcad5464f8c9d0d2715013:3880d17cb6c5c7c9d743b223b789eabf09239f7af92cd32e89c1f7afc564fcc11f75fcc22137908b4ce5892f5374a22ce517e0a765f05fb2d061d4663436c83c"
+    }
+  ],
+  "settings": {
+    "prefix": "QTN-SZL-QTN",
+    "nextNumber": 16,
+    "validityDays": 30,
+    "vatPercent": 0,
+    "decimals": 2,
+    "defaultTerms": [
+      "All prices are in Omani Rials (OMR).",
+      "50% advance payment is required on approval; the balance is due on completion and handover.",
+      "Any work outside the scope of this quotation will be quoted separately.",
+      "The timeline starts after the advance payment and final design approval are received."
+    ],
+    "billPrefix": "INV-SZL-",
+    "billNextNumber": 3,
+    "billDueDays": 30,
+    "billDefaultTerms": [
+      "All amounts are in Omani Rials (OMR).",
+      "The remaining payment must be paid by the due date shown on this bill.",
+      "The work is handed over after the full payment is received."
+    ]
+  },
+  "quotations": [
+    {
+      "id": 1,
+      "number": "QTN-SZL-QTN013",
+      "date": "2026-11-02",
+      "validUntil": "2026-12-02",
+      "customer": {
+        "name": "sulaiman",
+        "location": "Muscat, Oman"
+      },
+      "project": "namaa",
+      "columns": [
+        {
+          "id": "c1",
+          "title": "Service Description",
+          "type": "text"
+        },
+        {
+          "id": "c2",
+          "title": "Deliverables",
+          "type": "text"
+        },
+        {
+          "id": "amt",
+          "title": "Amount (OMR)",
+          "type": "amount"
+        }
+      ],
+      "rows": [
+        {
+          "c1": "one ",
+          "c2": "one ",
+          "amt": 3
+        },
+        {
+          "c1": "two",
+          "c2": "two",
+          "amt": 3
+        },
+        {
+          "c1": "two",
+          "c2": "threee ",
+          "amt": 4
+        }
+      ],
+      "discount": 1,
+      "vatPercent": 5,
+      "terms": [
+        "All prices are in Omani Rials (OMR).",
+        "50% advance payment is required on approval; the balance is due on completion and handover.",
+        "Any work outside the scope of this quotation will be quoted separately. and added ",
+        "The timeline starts after the advance payment and final design approval are received."
+      ],
+      "status": "cancelled",
+      "archived": false,
+      "archivedAt": null,
+      "ar": {
+        "map": {
+          "customerName": "سليمان",
+          "customerLocation": "مسقط، عمان",
+          "project": "نعمة",
+          "col.c1": "وصف الخدمة",
+          "col.c2": "التسليمات",
+          "col.amt": "المبلغ (ر.ع)",
+          "row.0.c1": "واحد",
+          "row.0.c2": "واحد",
+          "row.1.c1": "اثنين",
+          "row.1.c2": "اثنين",
+          "row.2.c1": "اثنين",
+          "row.2.c2": "threee",
+          "term.0": "جميع الأسعار بالريال العماني (OMR).",
+          "term.1": "مطلوب دفع 50% مقدمًا عند الموافقة؛ ويستحق الرصيد عند الانتهاء والتسليم.",
+          "term.2": "سيتم نقل أي عمل خارج نطاق هذا الاقتباس بشكل منفصل. وأضاف",
+          "term.3": "يبدأ الجدول الزمني بعد استلام الدفعة المقدمة والموافقة النهائية على التصميم."
+        },
+        "source": {
+          "customerName": "sulaiman",
+          "customerLocation": "Muscat, Oman",
+          "project": "namaa",
+          "col.c1": "Service Description",
+          "col.c2": "Deliverables",
+          "col.amt": "Amount (OMR)",
+          "row.0.c1": "one ",
+          "row.0.c2": "one ",
+          "row.1.c1": "two",
+          "row.1.c2": "two",
+          "row.2.c1": "two",
+          "row.2.c2": "threee ",
+          "term.0": "All prices are in Omani Rials (OMR).",
+          "term.1": "50% advance payment is required on approval; the balance is due on completion and handover.",
+          "term.2": "Any work outside the scope of this quotation will be quoted separately. and added ",
+          "term.3": "The timeline starts after the advance payment and final design approval are received."
+        },
+        "updatedAt": "2026-11-02T11:38:02.930Z",
+        "updatedBy": "Administrator"
+      },
+      "createdAt": "2026-11-02T11:37:58.357Z",
+      "createdBy": "Administrator",
+      "updatedAt": "2026-11-02T11:37:58.406Z",
+      "updatedBy": "Administrator",
+      "totals": {
+        "subtotal": 10,
+        "discount": 1,
+        "vat": 0.45,
+        "total": 9.45
+      },
+      "statusNote": "",
+      "statusAt": "2026-11-02T11:54:17.883Z",
+      "statusBy": "Administrator"
+    },
+    {
+      "id": 2,
+      "number": "QTN-SZL-QTN014",
+      "date": "2026-11-03",
+      "validUntil": "2026-12-03",
+      "customer": {
+        "name": "Tariq al rashdi",
+        "location": "GHALA"
+      },
+      "project": "HOUSE OF BLENDS",
+      "columns": [
+        {
+          "id": "c1",
+          "title": "Service Description",
+          "type": "text"
+        },
+        {
+          "id": "amt",
+          "title": "Amount (OMR)",
+          "type": "amount"
+        }
+      ],
+      "rows": [
+        {
+          "c1": "INTERIOR DESIGNING",
+          "amt": 500
+        },
+        {
+          "c1": "FITOUT COFFEE",
+          "amt": 600
+        }
+      ],
+      "discount": 0,
+      "vatPercent": 0,
+      "terms": [
+        "50% advance payment is required on approval; the balance is due on completion and handover.",
+        "Any work outside the scope of this quotation will be quoted separately.",
+        "The timeline starts after the advance payment and final design approval are received."
+      ],
+      "status": "approved",
+      "archived": false,
+      "archivedAt": null,
+      "ar": {
+        "map": {
+          "customerName": "طارق الراشدي",
+          "customerLocation": "غلا",
+          "project": "بيت الخلطات",
+          "col.c1": "وصف الخدمة",
+          "col.amt": "المبلغ (ر.ع)",
+          "row.0.c1": "التصميم الداخلي",
+          "row.1.c1": "قهوة فيت أوت",
+          "term.0": "مطلوب دفع 50% مقدمًا عند الموافقة؛ ويستحق الرصيد عند الانتهاء والتسليم.",
+          "term.1": "سيتم نقل أي عمل خارج نطاق هذا الاقتباس بشكل منفصل.",
+          "term.2": "يبدأ الجدول الزمني بعد استلام الدفعة المقدمة والموافقة النهائية على التصميم."
+        },
+        "source": {
+          "customerName": "Tariq al rashdi",
+          "customerLocation": "GHALA",
+          "project": "HOUSE OF BLENDS",
+          "col.c1": "Service Description",
+          "col.amt": "Amount (OMR)",
+          "row.0.c1": "INTERIOR DESIGNING",
+          "row.1.c1": "FITOUT COFFEE",
+          "term.0": "50% advance payment is required on approval; the balance is due on completion and handover.",
+          "term.1": "Any work outside the scope of this quotation will be quoted separately.",
+          "term.2": "The timeline starts after the advance payment and final design approval are received."
+        },
+        "updatedAt": "2026-11-02T11:48:53.728Z",
+        "updatedBy": "Administrator"
+      },
+      "createdAt": "2026-11-02T11:48:49.956Z",
+      "createdBy": "Administrator",
+      "updatedAt": "2026-11-02T11:48:50.011Z",
+      "updatedBy": "Administrator",
+      "totals": {
+        "subtotal": 1100,
+        "discount": 0,
+        "vat": 0,
+        "total": 1100
+      },
+      "statusNote": "",
+      "statusAt": "2026-11-02T11:53:31.798Z",
+      "statusBy": "Administrator"
+    },
+    {
+      "id": 3,
+      "number": "QTN-SZL-QTN015",
+      "date": "2026-11-03",
+      "validUntil": "2026-12-03",
+      "customer": {
+        "name": "shatha",
+        "location": "Muscat, Oman"
+      },
+      "project": "qout 1",
+      "department": "concept",
+      "columns": [
+        {
+          "id": "c1",
+          "title": "Service Description",
+          "type": "text"
+        },
+        {
+          "id": "c2",
+          "title": "Deliverables",
+          "type": "text"
+        },
+        {
+          "id": "amt",
+          "title": "Amount (OMR)",
+          "type": "amount"
+        }
+      ],
+      "rows": [
+        {
+          "c1": "platform ",
+          "c2": "allow u to make a qout and bills ",
+          "amt": 100
+        },
+        {
+          "c1": "",
+          "c2": "",
+          "amt": ""
+        },
+        {
+          "c1": "",
+          "c2": "",
+          "amt": ""
+        }
+      ],
+      "discount": 2,
+      "vatPercent": 5,
+      "terms": [
+        "All prices are in Omani Rials (OMR).",
+        "50% advance payment is required on approval; the balance is due on completion and handover.",
+        "Any work outside the scope of this quotation will be quoted separately.",
+        "The timeline starts after the advance payment and final design approval are received."
+      ],
+      "status": "approved",
+      "archived": false,
+      "archivedAt": null,
+      "ar": {
+        "map": {
+          "customerName": "شذى",
+          "customerLocation": "مسقط، عمان",
+          "project": "قوت 1",
+          "col.c1": "وصف الخدمة",
+          "col.c2": "التسليمات",
+          "col.amt": "المبلغ (ر.ع)",
+          "row.0.c1": "منصة",
+          "row.0.c2": "اسمح لك بعمل قوت وفواتير",
+          "term.0": "جميع الأسعار بالريال العماني (OMR).",
+          "term.1": "مطلوب دفع 50% مقدمًا عند الموافقة؛ ويستحق الرصيد عند الانتهاء والتسليم.",
+          "term.2": "سيتم نقل أي عمل خارج نطاق هذا الاقتباس بشكل منفصل.",
+          "term.3": "يبدأ الجدول الزمني بعد استلام الدفعة المقدمة والموافقة النهائية على التصميم."
+        },
+        "source": {
+          "customerName": "shatha",
+          "customerLocation": "Muscat, Oman",
+          "project": "qout 1",
+          "col.c1": "Service Description",
+          "col.c2": "Deliverables",
+          "col.amt": "Amount (OMR)",
+          "row.0.c1": "platform ",
+          "row.0.c2": "allow u to make a qout and bills ",
+          "term.0": "All prices are in Omani Rials (OMR).",
+          "term.1": "50% advance payment is required on approval; the balance is due on completion and handover.",
+          "term.2": "Any work outside the scope of this quotation will be quoted separately.",
+          "term.3": "The timeline starts after the advance payment and final design approval are received."
+        },
+        "updatedAt": "2026-11-03T08:34:34.281Z",
+        "updatedBy": "Administrator"
+      },
+      "createdAt": "2026-11-03T08:34:15.190Z",
+      "createdBy": "Administrator",
+      "updatedAt": "2026-11-03T08:34:15.293Z",
+      "updatedBy": "Administrator",
+      "totals": {
+        "subtotal": 100,
+        "discount": 2,
+        "vat": 4.9,
+        "total": 102.9
+      },
+      "statusNote": "",
+      "statusAt": "2026-11-03T08:34:24.867Z",
+      "statusBy": "Administrator"
+    }
+  ],
+  "history": [
+    {
+      "id": 19,
+      "at": "2026-11-03T08:35:50.976Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Arabic version saved",
+      "kind": "bill",
+      "quotationId": 2,
+      "quotationNo": "INV-SZL-002",
+      "customer": "shatha",
+      "project": "qout 1",
+      "details": "",
+      "done": false
+    },
+    {
+      "id": 18,
+      "at": "2026-11-03T08:35:45.886Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Bill edited",
+      "kind": "bill",
+      "quotationId": 2,
+      "quotationNo": "INV-SZL-002",
+      "customer": "shatha",
+      "project": "qout 1",
+      "details": "Total 102.9 | Advance 40 | Remaining 62.9 OMR",
+      "done": false
+    },
+    {
+      "id": 17,
+      "at": "2026-11-03T08:35:19.287Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Bill created",
+      "kind": "bill",
+      "quotationId": 2,
+      "quotationNo": "INV-SZL-002",
+      "customer": "shatha",
+      "project": "qout 1",
+      "details": "From QTN-SZL-QTN015 | Total 102.9 OMR",
+      "done": false
+    },
+    {
+      "id": 16,
+      "at": "2026-11-03T08:35:19.287Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Converted to bill INV-SZL-002",
+      "kind": "quotation",
+      "quotationId": 3,
+      "quotationNo": "QTN-SZL-QTN015",
+      "customer": "shatha",
+      "project": "qout 1",
+      "details": "",
+      "done": false
+    },
+    {
+      "id": 15,
+      "at": "2026-11-03T08:34:34.281Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Arabic version saved",
+      "kind": "quotation",
+      "quotationId": 3,
+      "quotationNo": "QTN-SZL-QTN015",
+      "customer": "shatha",
+      "project": "qout 1",
+      "details": "",
+      "done": false
+    },
+    {
+      "id": 14,
+      "at": "2026-11-03T08:34:24.867Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Approved",
+      "kind": "quotation",
+      "quotationId": 3,
+      "quotationNo": "QTN-SZL-QTN015",
+      "customer": "shatha",
+      "project": "qout 1",
+      "details": "submitted → approved",
+      "done": false
+    },
+    {
+      "id": 13,
+      "at": "2026-11-03T08:34:15.293Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Submitted",
+      "kind": "quotation",
+      "quotationId": 3,
+      "quotationNo": "QTN-SZL-QTN015",
+      "customer": "shatha",
+      "project": "qout 1",
+      "details": "",
+      "done": false
+    },
+    {
+      "id": 12,
+      "at": "2026-11-03T08:34:15.218Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Created",
+      "kind": "quotation",
+      "quotationId": 3,
+      "quotationNo": "QTN-SZL-QTN015",
+      "customer": "shatha",
+      "project": "qout 1",
+      "details": "Total 102.9 OMR",
+      "done": false
+    },
+    {
+      "id": 11,
+      "at": "2026-11-03T07:59:13.890Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Bill created",
+      "kind": "bill",
+      "quotationId": 1,
+      "quotationNo": "INV-SZL-001",
+      "customer": "Tariq al rashdi",
+      "project": "HOUSE OF BLENDS",
+      "details": "From QTN-SZL-QTN014 | Total 1100 OMR",
+      "done": false
+    },
+    {
+      "id": 10,
+      "at": "2026-11-03T07:59:13.890Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Converted to bill INV-SZL-001",
+      "kind": "quotation",
+      "quotationId": 2,
+      "quotationNo": "QTN-SZL-QTN014",
+      "customer": "Tariq al rashdi",
+      "project": "HOUSE OF BLENDS",
+      "details": "",
+      "done": false
+    },
+    {
+      "id": 9,
+      "at": "2026-11-02T11:54:17.885Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Cancelled",
+      "quotationId": 1,
+      "quotationNo": "QTN-SZL-QTN013",
+      "customer": "sulaiman",
+      "project": "namaa",
+      "details": "submitted → cancelled"
+    },
+    {
+      "id": 8,
+      "at": "2026-11-02T11:53:31.798Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Approved",
+      "quotationId": 2,
+      "quotationNo": "QTN-SZL-QTN014",
+      "customer": "Tariq al rashdi",
+      "project": "HOUSE OF BLENDS",
+      "details": "submitted → approved"
+    },
+    {
+      "id": 7,
+      "at": "2026-11-02T11:48:53.728Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Arabic version saved",
+      "quotationId": 2,
+      "quotationNo": "QTN-SZL-QTN014",
+      "customer": "Tariq al rashdi",
+      "project": "HOUSE OF BLENDS",
+      "details": ""
+    },
+    {
+      "id": 6,
+      "at": "2026-11-02T11:48:50.011Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Submitted",
+      "quotationId": 2,
+      "quotationNo": "QTN-SZL-QTN014",
+      "customer": "Tariq al rashdi",
+      "project": "HOUSE OF BLENDS",
+      "details": ""
+    },
+    {
+      "id": 5,
+      "at": "2026-11-02T11:48:49.965Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Created",
+      "quotationId": 2,
+      "quotationNo": "QTN-SZL-QTN014",
+      "customer": "Tariq al rashdi",
+      "project": "HOUSE OF BLENDS",
+      "details": "Total 1100 OMR"
+    },
+    {
+      "id": 4,
+      "at": "2026-11-02T11:38:54.067Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Downloaded PDF",
+      "quotationId": 1,
+      "quotationNo": "QTN-SZL-QTN013",
+      "customer": "sulaiman",
+      "project": "namaa",
+      "details": "Arabic"
+    },
+    {
+      "id": 3,
+      "at": "2026-11-02T11:38:02.930Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Arabic version saved",
+      "quotationId": 1,
+      "quotationNo": "QTN-SZL-QTN013",
+      "customer": "sulaiman",
+      "project": "namaa",
+      "details": ""
+    },
+    {
+      "id": 2,
+      "at": "2026-11-02T11:37:58.406Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Submitted",
+      "quotationId": 1,
+      "quotationNo": "QTN-SZL-QTN013",
+      "customer": "sulaiman",
+      "project": "namaa",
+      "details": ""
+    },
+    {
+      "id": 1,
+      "at": "2026-11-02T11:37:58.362Z",
+      "user": "Administrator",
+      "role": "admin",
+      "action": "Created",
+      "quotationId": 1,
+      "quotationNo": "QTN-SZL-QTN013",
+      "customer": "sulaiman",
+      "project": "namaa",
+      "details": "Total 9.45 OMR"
+    }
+  ],
+  "counters": {
+    "user": 3,
+    "quotation": 4,
+    "history": 20,
+    "bill": 3
+  },
+  "bills": [
+    {
+      "kind": "bill",
+      "id": 1,
+      "number": "INV-SZL-001",
+      "quotationId": 2,
+      "quotationNumber": "QTN-SZL-QTN014",
+      "date": "2026-11-03",
+      "dueDate": "2026-12-03",
+      "customer": {
+        "name": "Tariq al rashdi",
+        "location": "GHALA"
+      },
+      "project": "HOUSE OF BLENDS",
+      "department": "",
+      "columns": [
+        {
+          "id": "c1",
+          "title": "Service Description",
+          "type": "text"
+        },
+        {
+          "id": "amt",
+          "title": "Amount (OMR)",
+          "type": "amount"
+        }
+      ],
+      "rows": [
+        {
+          "c1": "INTERIOR DESIGNING",
+          "amt": 500
+        },
+        {
+          "c1": "FITOUT COFFEE",
+          "amt": 600
+        }
+      ],
+      "discount": 0,
+      "vatPercent": 0,
+      "advance": 550,
+      "terms": [
+        "All amounts are in Omani Rials (OMR).",
+        "The remaining payment must be paid by the due date shown on this bill.",
+        "The work is handed over after the full payment is received."
+      ],
+      "ar": {
+        "map": {
+          "customerName": "طارق الراشدي",
+          "customerLocation": "غلا",
+          "project": "بيت الخلطات",
+          "col.c1": "وصف الخدمة",
+          "col.amt": "المبلغ (ر.ع)",
+          "row.0.c1": "التصميم الداخلي",
+          "row.1.c1": "قهوة فيت أوت",
+          "term.0": "مطلوب دفع 50% مقدمًا عند الموافقة؛ ويستحق الرصيد عند الانتهاء والتسليم.",
+          "term.1": "سيتم نقل أي عمل خارج نطاق هذا الاقتباس بشكل منفصل.",
+          "term.2": "يبدأ الجدول الزمني بعد استلام الدفعة المقدمة والموافقة النهائية على التصميم."
+        },
+        "source": {
+          "customerName": "Tariq al rashdi",
+          "customerLocation": "GHALA",
+          "project": "HOUSE OF BLENDS",
+          "col.c1": "Service Description",
+          "col.amt": "Amount (OMR)",
+          "row.0.c1": "INTERIOR DESIGNING",
+          "row.1.c1": "FITOUT COFFEE",
+          "term.0": "50% advance payment is required on approval; the balance is due on completion and handover.",
+          "term.1": "Any work outside the scope of this quotation will be quoted separately.",
+          "term.2": "The timeline starts after the advance payment and final design approval are received."
+        },
+        "updatedAt": "2026-11-02T11:48:53.728Z",
+        "updatedBy": "Administrator"
+      },
+      "createdAt": "2026-11-03T07:59:13.886Z",
+      "createdBy": "Administrator",
+      "updatedAt": "2026-11-03T07:59:13.886Z",
+      "updatedBy": "Administrator",
+      "totals": {
+        "subtotal": 1100,
+        "discount": 0,
+        "vat": 0,
+        "total": 1100
+      }
+    },
+    {
+      "kind": "bill",
+      "id": 2,
+      "number": "INV-SZL-002",
+      "quotationId": 3,
+      "quotationNumber": "QTN-SZL-QTN015",
+      "date": "2026-11-03",
+      "dueDate": "2026-12-03",
+      "customer": {
+        "name": "shatha",
+        "location": "Muscat, Oman"
+      },
+      "project": "qout 1",
+      "department": "concept",
+      "columns": [
+        {
+          "id": "c1",
+          "title": "Service Description",
+          "type": "text"
+        },
+        {
+          "id": "c2",
+          "title": "Deliverables",
+          "type": "text"
+        },
+        {
+          "id": "amt",
+          "title": "Amount (OMR)",
+          "type": "amount"
+        }
+      ],
+      "rows": [
+        {
+          "c1": "platform ",
+          "c2": "allow u to make a qout and bills ",
+          "amt": 100
+        },
+        {
+          "c1": "",
+          "c2": "",
+          "amt": ""
+        },
+        {
+          "c1": "",
+          "c2": "",
+          "amt": ""
+        }
+      ],
+      "discount": 2,
+      "vatPercent": 5,
+      "advance": 40,
+      "terms": [
+        "All amounts are in Omani Rials (OMR).",
+        "The remaining payment must be paid by the due date shown on this bill.",
+        "The work is handed over after the full payment is received."
+      ],
+      "ar": {
+        "map": {
+          "customerName": "شذى",
+          "customerLocation": "مسقط، عمان",
+          "project": "قوت 1",
+          "col.c1": "وصف الخدمة",
+          "col.c2": "التسليمات",
+          "col.amt": "المبلغ (ر.ع)",
+          "row.0.c1": "منصة",
+          "row.0.c2": "اسمح لك بعمل قوت وفواتير",
+          "term.0": "جميع المبالغ بالريال العماني.",
+          "term.1": "ويجب سداد المبلغ المتبقي في الموعد المحدد الموضح في هذه الفاتورة.",
+          "term.2": "يتم تسليم العمل بعد سداد كامل المبلغ."
+        },
+        "source": {
+          "customerName": "shatha",
+          "customerLocation": "Muscat, Oman",
+          "project": "qout 1",
+          "col.c1": "Service Description",
+          "col.c2": "Deliverables",
+          "col.amt": "Amount (OMR)",
+          "row.0.c1": "platform ",
+          "row.0.c2": "allow u to make a qout and bills ",
+          "term.0": "All amounts are in Omani Rials (OMR).",
+          "term.1": "The remaining payment must be paid by the due date shown on this bill.",
+          "term.2": "The work is handed over after the full payment is received."
+        },
+        "updatedAt": "2026-11-03T08:35:50.976Z",
+        "updatedBy": "Administrator"
+      },
+      "createdAt": "2026-11-03T08:35:19.282Z",
+      "createdBy": "Administrator",
+      "updatedAt": "2026-11-03T08:35:45.885Z",
+      "updatedBy": "Administrator",
+      "totals": {
+        "subtotal": 100,
+        "discount": 2,
+        "vat": 4.9,
+        "total": 102.9
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users & settings · Sizzle</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<div class="page">
+  <div class="page-head"><h1>Users &amp; settings</h1></div>
+
+  <div class="card">
+    <h2>Users</h2>
+    <div class="tbl-wrap"><table class="list" id="users"></table></div>
+    <h2 style="margin-top:18px">Add user</h2>
+    <div class="grid">
+      <div><label for="nName">Full name</label><input id="nName"></div>
+      <div><label for="nUser">Username</label><input id="nUser" autocomplete="off"></div>
+      <div><label for="nPass">Password (min 6)</label><input id="nPass" type="password" autocomplete="new-password"></div>
+      <div><label for="nRole">Role</label><select id="nRole"><option value="accountant">Accountant</option><option value="admin">Admin</option></select></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn btn-primary" id="addUser">Add user</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Quotation settings</h2>
+    <div class="grid">
+      <div><label for="sPrefix">Number prefix</label><input id="sPrefix"></div>
+      <div><label for="sNext">Next number</label><input id="sNext" type="number" min="1"></div>
+      <div><label for="sValid">Valid for (days)</label><input id="sValid" type="number" min="1"></div>
+      <div><label for="sVat">Default VAT %</label><input id="sVat" type="number" min="0" max="100" step="any"></div>
+      <div><label for="sDec">Decimals in amounts</label><select id="sDec"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
+    </div>
+    <p class="tag" id="sExample"></p>
+    <label for="sTerms" style="margin-top:12px">Default terms &amp; conditions (one per line)</label>
+    <textarea id="sTerms" rows="7"></textarea>
+
+    <h2 style="margin-top:22px">Bill settings</h2>
+    <div class="grid">
+      <div><label for="bPrefix">Bill number prefix</label><input id="bPrefix"></div>
+      <div><label for="bNext">Next bill number</label><input id="bNext" type="number" min="1"></div>
+      <div><label for="bDue">Due date (days after bill date)</label><input id="bDue" type="number" min="0"></div>
+    </div>
+    <p class="tag" id="bExample"></p>
+    <label for="bTerms" style="margin-top:12px">Default bill terms (one per line)</label>
+    <textarea id="bTerms" rows="5"></textarea>
+    <button class="btn btn-primary" id="saveSettings" style="margin-top:10px">Save settings</button>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script>
+let ME;
+async function loadUsers() {
+  const users = await API.get('/api/users');
+  $('#users').innerHTML = `<thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Actions</th></tr></thead><tbody>${users.map(u => `
+    <tr data-id="${u.id}"><td>${esc(u.name)}</td><td>${esc(u.username)}</td><td>${u.role === 'admin' ? 'Admin' : 'Accountant'}</td>
+    <td><div class="btns"><button class="btn btn-sm" data-act="pass">Change password</button>
+    ${u.id !== ME.id ? `<button class="btn btn-sm" data-act="role" data-role="${u.role === 'admin' ? 'accountant' : 'admin'}">Make ${u.role === 'admin' ? 'accountant' : 'admin'}</button>
+    <button class="btn btn-sm btn-bad" data-act="del">Delete</button>` : '<span class="tag">(you)</span>'}</div></td></tr>`).join('')}</tbody>`;
+}
+function example() {
+  $('#sExample').textContent = 'Next quotation number will be: ' + $('#sPrefix').value + String($('#sNext').value || 1).padStart(3, '0');
+  $('#bExample').textContent = 'Next bill number will be: ' + $('#bPrefix').value + String($('#bNext').value || 1).padStart(3, '0');
+}
+(async function () {
+  const r = await initPage('admin'); ME = r.me;
+  if (ME.role !== 'admin') { location.href = 'index.html'; return; }
+  const s = r.settings;
+  $('#sPrefix').value = s.prefix; $('#sNext').value = s.nextNumber; $('#sValid').value = s.validityDays;
+  $('#sVat').value = s.vatPercent; $('#sDec').value = s.decimals; $('#sTerms').value = (s.defaultTerms || []).join('\n');
+  $('#bPrefix').value = s.billPrefix; $('#bNext').value = s.billNextNumber; $('#bDue').value = s.billDueDays;
+  $('#bTerms').value = (s.billDefaultTerms || []).join('\n');
+  example(); ['sPrefix', 'sNext', 'bPrefix', 'bNext'].forEach(i => $('#' + i).oninput = example);
+  loadUsers();
+
+  $('#users').addEventListener('click', async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const id = b.closest('tr').dataset.id;
+    try {
+      if (b.dataset.act === 'pass') { const p = prompt('New password (min 6 characters):'); if (!p) return; await API.put('/api/users/' + id, { password: p }); toast('Password changed'); }
+      if (b.dataset.act === 'role') { await API.put('/api/users/' + id, { role: b.dataset.role }); toast('Role changed'); }
+      if (b.dataset.act === 'del') { if (!confirm('Delete this user?')) return; await API.del('/api/users/' + id); toast('User deleted'); }
+      loadUsers();
+    } catch (err) { toast(err.message, true); }
+  });
+  $('#addUser').onclick = async () => {
+    try {
+      await API.post('/api/users', { name: $('#nName').value, username: $('#nUser').value, password: $('#nPass').value, role: $('#nRole').value });
+      ['nName', 'nUser', 'nPass'].forEach(i => $('#' + i).value = ''); toast('User added'); loadUsers();
+    } catch (err) { toast(err.message, true); }
+  };
+  $('#saveSettings').onclick = async () => {
+    try {
+      await API.put('/api/settings', {
+        prefix: $('#sPrefix').value, nextNumber: $('#sNext').value, validityDays: $('#sValid').value,
+        vatPercent: $('#sVat').value, decimals: $('#sDec').value, defaultTerms: $('#sTerms').value.split('\n'),
+        billPrefix: $('#bPrefix').value, billNextNumber: $('#bNext').value, billDueDays: $('#bDue').value,
+        billDefaultTerms: $('#bTerms').value.split('\n')
+      });
+      toast('Settings saved');
+    } catch (err) { toast(err.message, true); }
+  };
+})();
+</script>
+</body>
+</html>

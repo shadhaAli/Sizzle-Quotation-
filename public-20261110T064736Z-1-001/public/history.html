@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>History · Sizzle</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<div class="page">
+  <div class="page-head"><h1>History</h1><span class="tag">Every action, numbered, with date and time. Tick “Done” when the transaction is finished.</span></div>
+  <div class="card">
+    <div class="grid">
+      <div><label for="hSearch">No., quotation/bill no., customer or project</label><input id="hSearch"></div>
+      <div><label for="hUser">User</label><select id="hUser"><option value="">All</option></select></div>
+      <div><label for="hAction">Action</label><select id="hAction"><option value="">All</option></select></div>
+      <div><label for="hDone">Done</label>
+        <select id="hDone"><option value="">All</option><option value="yes">Done</option><option value="no">Not done</option></select></div>
+      <div><label for="hFrom">From</label><input id="hFrom" type="date"></div>
+      <div><label for="hTo">To</label><input id="hTo" type="date"></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn" id="hClear">Clear filters</button></div>
+    </div>
+  </div>
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table class="list" id="tbl"></table></div></div>
+</div>
+<script src="js/api.js"></script>
+<script>
+let H = [];
+const FILTERS = ['hSearch', 'hUser', 'hAction', 'hDone', 'hFrom', 'hTo'];
+const localDay = iso => { const d = new Date(iso); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const link = h => !h.quotationId ? '' :
+  `<a href="editor.html?${h.kind === 'bill' ? 'bill' : 'id'}=${h.quotationId}">${esc(h.quotationNo)}</a>`;
+
+function draw() {
+  const s = $('#hSearch').value.trim().toLowerCase(), u = $('#hUser').value, a = $('#hAction').value,
+        dn = $('#hDone').value, f = $('#hFrom').value, t = $('#hTo').value;
+  const rows = H.filter(h =>
+    (!s || [String(h.id), h.quotationNo, h.customer, h.project].some(x => String(x || '').toLowerCase().includes(s))) &&
+    (!u || h.user === u) && (!a || h.action === a) &&
+    (!dn || (dn === 'yes') === !!h.done) &&
+    (!f || localDay(h.at) >= f) && (!t || localDay(h.at) <= t));
+  $('#tbl').innerHTML = rows.length ? `
+    <thead><tr><th>No.</th><th>Done</th><th>Date &amp; time</th><th>User</th><th>Action</th><th>Quotation / Bill</th><th>Customer</th><th>Project</th><th>Details</th></tr></thead>
+    <tbody>${rows.map(h => `<tr data-id="${h.id}" class="${h.done ? 'row-done' : ''}">
+      <td class="hno">${h.id}</td>
+      <td class="hdone"><input type="checkbox" ${h.done ? 'checked' : ''} aria-label="Done"
+        title="${h.done ? 'Done by ' + esc(h.doneBy) + ' on ' + fmtDateTime(h.doneAt) : 'Mark as done'}"></td>
+      <td style="white-space:nowrap">${fmtDateTime(h.at)}</td>
+      <td>${esc(h.user)} <span class="tag">${h.role === 'admin' ? 'Admin' : 'Accountant'}</span></td>
+      <td>${esc(h.action)}</td>
+      <td>${link(h)}</td>
+      <td>${esc(h.customer)}</td><td>${esc(h.project)}</td><td>${esc(h.details)}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="9">${rows.length} entr${rows.length === 1 ? 'y' : 'ies'} · ${rows.filter(h => h.done).length} done</td></tr></tfoot>`
+    : '<tr><td class="empty">No history matches these filters.</td></tr>';
+}
+
+(async function () {
+  await initPage('history');
+  H = await API.get('/api/history');
+  const fill = (sel, vals) => [...new Set(vals)].sort().forEach(v => sel.insertAdjacentHTML('beforeend', `<option>${esc(v)}</option>`));
+  fill($('#hUser'), H.map(h => h.user)); fill($('#hAction'), H.map(h => h.action));
+  FILTERS.forEach(id => $('#' + id).addEventListener('input', draw));
+  $('#hClear').onclick = () => { FILTERS.forEach(id => $('#' + id).value = ''); draw(); };
+  $('#tbl').addEventListener('change', async e => {
+    if (!e.target.matches('.hdone input')) return;
+    const id = Number(e.target.closest('tr').dataset.id);
+    try {
+      const upd = await API.put('/api/history/' + id + '/done', { done: e.target.checked });
+      Object.assign(H.find(h => h.id === id), upd);
+      toast(upd.done ? 'Marked as done' : 'Marked as not done');
+      draw();
+    } catch (err) { e.target.checked = !e.target.checked; toast(err.message, true); }
+  });
+  draw();
+})();
+</script>
+</body>
+</html>

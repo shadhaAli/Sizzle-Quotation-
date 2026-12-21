@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bills · Sizzle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/quote.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<div class="page">
+  <div class="page-head">
+    <h1>Bills</h1>
+    <span class="tag">A bill is made from an approved quotation: Quotations → Actions → Convert to bill.</span>
+  </div>
+
+  <div class="card">
+    <div class="grid">
+      <div><label for="fCustomer">Customer name</label><input id="fCustomer" placeholder="Search customer"></div>
+      <div><label for="fProject">Project name</label><input id="fProject" placeholder="Search project"></div>
+      <div><label for="fMin">Amount from (OMR)</label><input id="fMin" type="number" min="0" step="any"></div>
+      <div><label for="fMax">Amount to (OMR)</label><input id="fMax" type="number" min="0" step="any"></div>
+      <div><label for="fFrom">Due from</label><input id="fFrom" type="date"></div>
+      <div><label for="fTo">Due to</label><input id="fTo" type="date"></div>
+      <div style="display:flex;align-items:flex-end"><button class="btn" id="clearBtn">Clear filters</button></div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:0">
+    <div class="tbl-wrap"><table class="list" id="tbl"></table></div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/company.js"></script>
+<script src="js/quote-render.js"></script>
+<script src="js/bills.js"></script>
+</body>
+</html>

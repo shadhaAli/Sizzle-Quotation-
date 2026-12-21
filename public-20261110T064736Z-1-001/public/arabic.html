@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arabic version · Sizzle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/quote.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<div class="page">
+  <div class="page-head">
+    <div>
+      <h1 id="title">Arabic version</h1>
+      <div id="sub" class="tag" style="margin-top:4px"></div>
+    </div>
+    <div class="btns" id="topBtns"></div>
+  </div>
+  <div id="banner"></div>
+
+  <div class="editor-layout">
+    <div class="card">
+      <div class="page-head" style="margin-bottom:8px">
+        <h2 style="margin:0">Check the Arabic text</h2>
+        <button class="btn btn-sm" id="retranslate">Translate all again</button>
+      </div>
+      <table class="tr-table">
+        <thead><tr><th>Field</th><th>English</th><th>Arabic</th></tr></thead>
+        <tbody id="trBody"></tbody>
+      </table>
+    </div>
+    <div class="sticky">
+      <div class="page-head" style="margin-bottom:6px"><h2 style="margin:0">Preview (Arabic – this is the PDF)</h2></div>
+      <div class="preview-wrap" id="previewWrap"><div class="preview-scale" id="previewInner"></div></div>
+    </div>
+  </div>
+</div>
+<script src="js/api.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/company.js"></script>
+<script src="js/quote-render.js"></script>
+<script src="js/arabic.js"></script>
+</body>
+</html>

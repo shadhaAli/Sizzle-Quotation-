@@ -1,0 +1,87 @@
+/* ===== Printable quotation: separate A4 pages, no sidebar ===== */
+.q-doc {
+  --q-bg: #f1e8dc;
+  --q-maroon: #5a1916;
+  --q-ink: #111;
+  --q-muted: #a08d72;
+  width: 210mm;
+  color: var(--q-ink);
+  font-family: 'Noto Sans', 'Noto Sans Arabic', Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+.q-doc *, .q-doc *::before, .q-doc *::after { box-sizing: border-box; }
+/* page colour by department */
+.q-doc.dept-concept { --q-bg: #f5e6dc; }   /* Concept Creation: light peach linen */
+.q-doc.dept-creative { --q-bg: #ece5ee; }  /* Creative Department: light lilac */
+.q-doc.is-ar { font-family: 'Noto Sans Arabic', 'Noto Sans', Tahoma, sans-serif; }
+/* Arabic letters must never be spaced apart, or they break when exported */
+.q-doc.is-ar, .q-doc.is-ar * { letter-spacing: 0 !important; }
+
+/* one A4 page */
+.q-page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 12mm 14mm 18mm;
+  background: var(--q-bg);
+  display: flex;
+  flex-direction: column;
+  break-after: page;
+  page-break-after: always;
+}
+.q-page:last-child { break-after: auto; page-break-after: auto; }
+@media screen { .q-page + .q-page { margin-top: 6mm; } }
+
+/* logo + C.R number at the top of every page */
+.q-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 2mm; padding-bottom: 6mm; }
+.b-logo { display: block; height: 13mm; }
+.b-cr { font-size: 9.5pt; font-weight: 600; color: #444; }
+
+/* English logo file is very light, so it is painted in the brand colour (same as the Arabic logo) */
+.logo-en { filter: url(#logo-tint); }
+img.b-logo { width: auto; }
+.logo-text { font-size: 18pt; font-weight: 700; height: auto; color: #571d25; }
+
+/* page 1 header */
+.q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 6mm; padding-bottom: 7mm; border-bottom: 1px solid #555; }
+.q-head h1 { margin: 0; font-size: 30pt; font-weight: 700; letter-spacing: 3px; line-height: 1.1; }
+.q-meta { border-collapse: collapse; font-size: 9pt; font-weight: 700; margin-top: 2mm; }
+.q-meta td { padding: 0 1.5mm 0 0; white-space: nowrap; }
+
+.q-parties { display: flex; align-items: flex-start; gap: 6mm; margin: 6mm 0 9mm; }
+.p-for { flex: 1; padding-inline-end: 6mm; border-inline-end: 1px solid #555; }
+.p-project { flex: 1; }
+.p-label { color: var(--q-muted); font-weight: 700; font-size: 12pt; margin-bottom: 2mm; }
+.p-name { font-weight: 700; font-size: 13pt; margin-bottom: 1mm; }
+.p-sub { font-size: 10pt; letter-spacing: 1.5px; }
+
+/* items table */
+.q-table { width: 100%; border-collapse: collapse; }
+.q-table th, .q-table td { border: 2px solid #000; padding: 3mm 2mm; vertical-align: middle; text-align: center; }
+.q-table thead th { color: var(--q-maroon); font-weight: 400; font-size: 11pt; text-align: start; }
+.q-table thead th.c-amt { text-align: center; font-size: 9pt; }
+.q-table .c-no { width: 10mm; font-weight: 700; }
+.q-table .c-main { font-weight: 700; font-size: 11pt; }
+.q-table .c-amt { width: 34mm; font-size: 11pt; font-weight: 700; white-space: nowrap; }
+.q-table tbody td { font-size: 9.5pt; word-break: break-word; }
+.q-table tfoot td { font-weight: 700; }
+.q-table tfoot td:first-child { text-align: end; padding-inline-end: 6mm; }
+.q-table .t-total td { font-size: 12pt; background: rgba(90, 25, 22, .08); }
+.q-table tr { page-break-inside: avoid; }
+
+/* pages 2 and 3 */
+.q-page-title { margin: 2mm 0 2mm; font-size: 22pt; color: var(--q-maroon); }
+.q-ref { font-size: 9.5pt; color: #555; padding-bottom: 4mm; margin-bottom: 8mm; border-bottom: 1px solid #555; }
+.q-terms { margin: 0; padding-inline-start: 6mm; font-size: 11pt; }
+.q-terms li { margin-bottom: 3.5mm; }
+.q-empty { color: #777; font-style: italic; }
+
+.thanks-wrap { margin: auto 0; }
+.thanks { border: 2px solid #000; padding: 12mm 10mm; text-align: center; font-size: 12pt; line-height: 1.7; }
+.thanks b { display: block; font-size: 22pt; margin-bottom: 4mm; }
+.thanks p { margin: 0; }
+.thanks .f-logo { display: block; height: 14mm; width: auto; margin: 8mm auto 0; }
+.validity { text-align: center; margin: 6mm 0 0; font-size: 11pt; }
+
+.q-pageno { position: absolute; bottom: 7mm; left: 0; right: 0; text-align: center; font-size: 8.5pt; color: #7a6a55; }
